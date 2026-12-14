@@ -1,0 +1,11 @@
+{
+  "name": "notes-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "build": "node --check src/server.js && node --check src/app.js && node --check src/db.js",
+    "test": "node --test"
+  },
+  "dependencies": { "express": "^4.21.2", "mongodb": "^6.12.0" }
+}
