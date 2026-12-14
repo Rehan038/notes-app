@@ -27,6 +27,14 @@ function createApp(store) {
     }
   });
 
+  app.get('/api/notes/count', async (req, res, next) => {
+    try {
+      res.json({ count: (await store.list()).length });
+    } catch (error) {
+      next(error);
+    }
+  });
+
   return app;
 }
 

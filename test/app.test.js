@@ -13,8 +13,10 @@ test('adds and lists notes', async () => {
     body: JSON.stringify(body),
   });
 
+  assert.deepStrictEqual(await (await fetch(`${url}/count`)).json(), { count: 0 });
   assert.strictEqual((await post({ text: 'hello' })).status, 201);
   assert.strictEqual((await post({})).status, 400);
   assert.deepStrictEqual(await (await fetch(url)).json(), [{ text: 'hello' }]);
+  assert.deepStrictEqual(await (await fetch(`${url}/count`)).json(), { count: 1 });
   server.close();
 });
